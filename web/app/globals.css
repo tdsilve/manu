@@ -14,6 +14,8 @@
   --stage-top: #ebe6fa;
   --stage-mid: #ddd4f7;
   --stage-bottom: #c9bcf2;
+  /* Luz atrás da Manu: só existe no escuro, onde os braços cor de tinta sumiriam no fundo. */
+  --halo: transparent;
 
   --ink: #1d1733;
   /* A tinta como fundo (botão primário) quando o cursor passa por cima. */
@@ -48,6 +50,7 @@
   --stage-top: #2c2352;
   --stage-mid: #231b45;
   --stage-bottom: #191333;
+  --halo: #6a58b8;
 
   --ink: #f1edfb;
   --ink-hover: #dcd5f0;
@@ -122,6 +125,12 @@
 /* Palco lilás da Manu */
 @utility stage {
   background: radial-gradient(85% 65% at 50% 100%, var(--stage-bottom) 0%, var(--stage-mid) 55%, var(--stage-top) 100%);
+}
+
+/* Halo de luz atrás da Manu, como um foco de palco. Vai no palco que contém o mascote,
+   não no mascote, para ficar igual com o 3D e com as imagens. No claro o token é transparente. */
+@utility halo {
+  background: radial-gradient(closest-side, var(--halo) 0%, var(--halo) 18%, transparent 100%) center / min(460px, 100%) 100% no-repeat;
 }
 
 @layer base {

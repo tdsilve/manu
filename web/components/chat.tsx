@@ -226,7 +226,7 @@ export function Chat({ initialQuestion }: { initialQuestion: string }) {
       <main className="mx-auto w-full max-w-[760px] flex-1 px-(--gutter) pb-[250px]">
         {empty ? (
           <div className="flex min-h-[64dvh] flex-col items-center justify-center text-center">
-            <div className="relative mb-4 h-[216px] w-full max-w-[520px] overflow-hidden md:h-[236px]">
+            <div className="halo relative mb-4 h-[216px] w-full max-w-[520px] overflow-hidden md:h-[236px]">
               <Manu
                 gaze={focused ? { x: 0, y: -1 } : null}
                 excited={focused || draft.length > 0}
