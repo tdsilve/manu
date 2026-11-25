@@ -96,7 +96,7 @@
       "A prova (grifo amarelo + página) é o centro visual de cada resposta.",
       "Papel branco sobre lavanda; o lilás só aparece no palco da Manu e no destaque do título.",
       "Títulos em Bricolage extra-bold; texto em Geist.",
-      "Só tema claro."
+      "Dois temas, claro e escuro, com os mesmos papéis de cor; a pessoa escolhe entre Claro, Escuro e Sistema."
     ],
     "rules": [
       { "name": "The Solid Label Rule", "body": "Texto secundário usa Quiet Ink sólido, nunca opacidade. Transparência em texto derruba o contraste.", "section": "colors" },

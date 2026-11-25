@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Paleta: fundo lavanda quase branco, palco lilás para a Manu, tinta berinjela.
-   Papel branco é o material das provas (trechos do manual); amarelo é o grifo.
+   Paleta: fundo, palco para a Manu e tinta para ler. Papel é o material das provas
+   (trechos do manual); amarelo é o grifo.
    Dois temas, claro e escuro, com os mesmos tokens e papéis. O tema aplicado
    vem de `data-theme` no elemento raiz (`lib/theme.ts`); sem ele, vale o claro.
-   A Manu é de papel nos dois: só o palco atrás dela muda.
+   No claro: fundo lavanda quase branco, palco lilás, tinta berinjela, papel branco.
+   A Manu é de papel nos dois: o que muda é o que fica atrás dela (palco e halo).
    ========================================================================== */
 
 :root {

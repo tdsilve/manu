@@ -14,6 +14,18 @@ colors:
   highlighter: "#f8e38a"
   post-it-gold: "#f3b93a"
   alert-brick: "#9b2c1f"
+  night-violet: "#171229"
+  night-deep: "#100c1f"
+  stage-night-top: "#2c2352"
+  stage-night-mid: "#231b45"
+  stage-night-bottom: "#191333"
+  spotlight: "#6a58b8"
+  moonlit-ink: "#f1edfb"
+  quiet-ink-night: "#b9b2d1"
+  manual-violet-night: "#a99af2"
+  night-surface: "#261e42"
+  highlighter-night: "#e6cd6b"
+  alert-coral: "#ff9e8f"
   cover-cream: "#fbf8f1"
   spine-sand: "#e2d6bf"
   pages-linen: "#efe6d2"
@@ -124,20 +136,20 @@ components:
 
 A Manu transforma o manual de papel, aquele que ninguém lê, numa personagem simpática: um manual com abas, de rosto redondo, que olha para você. A graça fica toda no mascote. O resto da interface é calmo e exato, porque o produto é a prova: toda resposta mostra o trecho do manual, grifado, com o número da página em destaque.
 
-A cena é única e clara. O fundo lavanda quase branco não compete com nada, o palco lilás arredondado é a casa da Manu e os cartões de papel branco carregam a evidência. Os títulos são grandes e confiantes; os rótulos, pequenos e discretos. A leitura vai sempre na mesma ordem: pergunta, resposta, página, trecho.
+A cena é uma só, com duas luzes: o tema claro e o tema escuro. No claro, o fundo lavanda quase branco não compete com nada, o palco lilás arredondado é a casa da Manu e os cartões de papel branco carregam a evidência. No escuro, o fundo vira um violeta bem escuro, os cartões viram uma superfície escura um pouco mais clara que ele e a Manu aparece sob um halo de luz. A Manu é a mesma nos dois. Os títulos são grandes e confiantes; os rótulos, pequenos e discretos. A leitura vai sempre na mesma ordem: pergunta, resposta, página, trecho.
 
 O mascote muda com o aparelho, não com o tamanho da tela. Em aparelhos com cursor (computador, mesmo com a janela estreita) ele é 3D e segue o mouse. Em aparelhos de toque (celular, tablet) ele é feito de imagens renderizadas do próprio 3D: a mesma aparência, leve, com olhar próprio e reação ao toque. As duas versões usam o mesmo enquadramento e aparecem no mesmo lugar.
 
 **Key Characteristics:**
 - Um personagem lúdico; todo o resto é sóbrio.
 - A prova (grifo amarelo + página) é o centro visual de cada resposta.
-- Papel branco sobre lavanda; o lilás só aparece no palco da Manu e no destaque do título.
+- Papel sobre o fundo: branco sobre lavanda no claro, superfície escura sobre violeta escuro no escuro. O lilás só aparece no palco da Manu e no destaque do título.
 - Títulos em Bricolage extra-bold; texto em Geist.
-- Só tema claro.
+- Dois temas, claro e escuro, com os mesmos papéis de cor; a pessoa escolhe entre Claro, Escuro e Sistema.
 
 ## Colors
 
-Lavanda calma de fundo, tinta berinjela para ler, um violeta de destaque e o amarelo de marca-texto como única cor quente da interface.
+Lavanda calma de fundo, tinta berinjela para ler, um violeta de destaque e o amarelo de marca-texto como única cor quente da interface. Essa é a paleta do tema claro; cada cor dela tem uma correspondente no tema escuro, com o mesmo papel (ver "Temas", abaixo). As seções a seguir descrevem os papéis com os nomes do claro.
 
 ### Primary
 - **Manual Violet** (manual-violet): a segunda linha do slogan ("Direto da fonte.") e o carregamento do chat. É a cor da marca na interface. Pouco usada de propósito.
@@ -159,7 +171,46 @@ Lavanda calma de fundo, tinta berinjela para ler, um violeta de destaque e o ama
 - **Cover Cream / Spine Sand / Pages Linen** (cover-cream, spine-sand, pages-linen): capa, lombada e miolo do manual.
 - **Abas** (tab-coral, post-it-gold, tab-pink, tab-mint): as quatro abas de índice, sempre nessa ordem de cima para baixo.
 
+### Temas
+
+O site tem dois temas, claro e escuro. Cada papel de cor é um token em `web/app/globals.css` com um valor por tema; os componentes usam só o token e nunca escolhem cor por tema. O tema aplicado fica em `data-theme` (`light` ou `dark`) no elemento raiz.
+
+| Papel | Token | Claro | Escuro |
+| --- | --- | --- | --- |
+| Fundo | `--bg` | Lavender Paper `#f8f6fc` | Night Violet `#171229` |
+| Fundo profundo | `--bg-deep` | Lavender Deep `#ece7f6` | Night Deep `#100c1f` |
+| Palco, em cima | `--stage-top` | Stage Top `#ebe6fa` | Stage Night Top `#2c2352` |
+| Palco, meio | `--stage-mid` | Stage Mid `#ddd4f7` | Stage Night Mid `#231b45` |
+| Palco, embaixo | `--stage-bottom` | Stage Bottom `#c9bcf2` | Stage Night Bottom `#191333` |
+| Halo atrás da Manu | `--halo` | transparente | Spotlight `#6a58b8` |
+| Tinta (texto principal) | `--ink` | Aubergine Ink `#1d1733` | Moonlit Ink `#f1edfb` |
+| Tinta no hover do botão primário | `--ink-hover` | `#2c2447` | `#dcd5f0` |
+| Texto secundário | `--muted` | Quiet Ink `#56516a` | Quiet Ink Night `#b9b2d1` |
+| Destaque | `--accent` | Manual Violet `#6b57c7` | Manual Violet Night `#a99af2` |
+| Linhas | `--line`, `--line-strong` | Aubergine Ink a 12% e 28% | Moonlit Ink a 14% e 34% |
+| Superfície (papel) | `--paper` | Paper White `#ffffff` | Night Surface `#261e42` |
+| Grifo | `--mark` | Highlighter `#f8e38a` | Highlighter Night `#e6cd6b` |
+| Texto sobre o grifo | `--mark-ink` | Aubergine Ink `#1d1733` | Aubergine Ink `#1d1733` |
+| Dourado | `--gold` | Post-it Gold `#f3b93a` | Post-it Gold `#f3b93a` |
+| Alerta | `--alert` | Alert Brick `#9b2c1f` | Alert Coral `#ff9e8f` |
+| Sombras | `--shadow-card`, `--shadow-bar` | ver "Elevation & Depth" | ver "Elevation & Depth" |
+
+Regras do tema escuro:
+
+- **Fundo.** Violeta bem escuro, da família da tinta berinjela. Nunca preto puro nem cinza neutro.
+- **Superfície.** Cartões de prova, barra de pergunta e botões suaves usam Night Surface: escura, um pouco mais clara que o fundo, com texto claro. Nenhuma área fica branca ou lavanda clara, fora o mascote.
+- **Texto.** Tinta e texto secundário mantêm pelo menos 7:1 sobre o fundo e sobre a superfície. O texto secundário continua em cor sólida.
+- **Grifo.** Continua amarelo, em tom ajustado. O texto grifado usa Aubergine Ink nos dois temas, com pelo menos 7:1 sobre o grifo.
+- **Tinta como fundo.** A bolha da pergunta e o botão primário têm fundo na cor da tinta e texto na cor da superfície. No escuro isso dá fundo claro com texto escuro, e o contraste se mantém.
+- **Palco.** O gradiente do palco é violeta escuro, mais escuro embaixo, como no claro.
+- **Halo.** No escuro, a Manu fica sob um halo de luz violeta (Spotlight), como um foco de palco, para os braços cor de berinjela não sumirem no fundo. No claro o halo é transparente.
+- **A Manu não muda.** As cores do mascote são as mesmas nos dois temas, no 3D e nas imagens.
+
+O tema claro é o que as outras seções descrevem; o escuro troca cada cor pela correspondente da tabela.
+
 ### Named Rules
+**The Same Role Rule.** Toda cor da interface é um token com valor nos dois temas. Uma tela nova usa os tokens e já nasce com os dois; cor escrita direto num componente é erro, com exceção do mascote.
+
 **The Solid Label Rule.** Texto secundário usa Quiet Ink sólido, nunca opacidade. Transparência em texto derruba o contraste.
 
 **The Highlighter Is Evidence Rule.** O amarelo de grifo marca só trecho real do manual. Não serve para decorar nem para chamar atenção.
@@ -191,7 +242,7 @@ Lavanda calma de fundo, tinta berinjela para ler, um violeta de destaque e o ama
 
 A tela inicial cabe inteira, sem rolagem. Margem lateral fluida: clamp(20px, 3.6vw, 48px).
 
-- **Chat (página inicial, `/`):** coluna central de até 760px, cabeçalho fixo com degradê para o fundo, barra de pergunta fixa embaixo.
+- **Chat (página inicial, `/`):** coluna central de até 760px, cabeçalho fixo com degradê para o fundo, barra de pergunta fixa embaixo. No cabeçalho, o logo fica à esquerda e o seletor de tema à direita; quando "Nova conversa" aparece, os dois ficam lado a lado.
 - **Ritmo:** 8, 12, 16, 20, 36px. Blocos de conteúdo separados por 20px; seções maiores por 36px.
 
 ## Elevation & Depth
@@ -201,7 +252,12 @@ Profundidade suave e quase só por sombra difusa arroxeada. A única sombra "dur
 ### Shadow Vocabulary
 - **Card** (`0 14px 30px -16px rgb(80 60 160 / 0.4)`): cartões de prova e de recusa. Parece papel descansando sobre a lavanda.
 - **Bar** (`0 1px 2px rgb(29 23 51 / 0.08), 0 18px 40px -14px rgb(80 60 160 / 0.45)`): a barra de pergunta, que flutua acima de tudo.
-- **Focus** (`0 0 0 2px #1d1733` somado à sombra da barra): foco da barra de pergunta.
+- **Focus** (contorno de 2px na cor da tinta, somado à sombra da barra): foco da barra de pergunta.
+
+No tema escuro a sombra arroxeada não aparece sobre o fundo, então as duas são refeitas: uma sombra preta mais forte e um fio de luz de 1px na borda, que separa o papel do fundo.
+
+- **Card, no escuro** (`0 0 0 1px rgb(241 237 251 / 0.08), 0 14px 30px -16px rgb(0 0 0 / 0.7)`).
+- **Bar, no escuro** (`0 0 0 1px rgb(241 237 251 / 0.12), 0 18px 40px -14px rgb(0 0 0 / 0.75)`).
 
 ### Named Rules
 **The Paper Floats Rule.** Só papel tem sombra: cartões e barra. Palco, botões e texto são planos.
@@ -224,35 +280,43 @@ Tudo é arredondado e macio, como o mascote. Não há cantos vivos.
 
 ### Buttons
 - **Shape:** pílula (9999px).
-- **Primary:** Aubergine Ink com texto branco, 40px de altura (44px quando é só ícone). Usado em "Perguntar" e no botão de enviar.
-- **Hover / Focus:** o primário escurece levemente; o foco é um contorno de 2px em Aubergine Ink, afastado 3px.
-- **Outline:** contorno fino, que fica sólido (Aubergine Ink) no hover. Usado nas setas de exemplo e em "Nova conversa".
+- **Primary:** fundo na cor da tinta com texto na cor do papel (Aubergine Ink com texto branco no claro), 40px de altura (44px quando é só ícone). Usado em "Perguntar" e no botão de enviar.
+- **Hover / Focus:** o primário escurece levemente; o foco é um contorno de 2px na cor da tinta, afastado 3px.
+- **Outline:** contorno fino, que fica sólido (cor da tinta) no hover. Usado nas setas de exemplo, em "Nova conversa" e no seletor de tema.
 - **Soft:** papel semitransparente com linha finíssima. Usado nas perguntas de exemplo do chat.
 
+### Theme Selector
+- **Onde:** no cabeçalho, à direita, sempre visível: na tela inicial, na conversa e no erro.
+- **Botão:** Outline, só com ícone, que mostra a preferência ativa: sol em "Claro", lua em "Escuro", monitor em "Sistema". O nome acessível diz a opção ativa ("Tema: Escuro").
+- **Menu:** abre com "Claro", "Escuro" e "Sistema", com a opção ativa marcada. É operável por teclado e fecha com Esc e ao escolher. Vem do shadcn (`components/ui/dropdown-menu.tsx`).
+- **Comportamento:** quem nunca escolheu começa em "Sistema", que segue o aparelho e acompanha quando ele muda de modo. A escolha fica gravada no navegador daquele aparelho. A página já abre no tema certo, sem mostrar o claro antes.
+- **Troca:** imediata, sem transição de cor. A conversa na tela continua como estava, e a cor da barra do navegador no celular acompanha o fundo do tema.
+
 ### Question Bar
-- **Style:** pílula branca, 56px de altura, com a sombra Bar. O campo ocupa o espaço e o botão fica à direita.
-- **Focus:** contorno de 2px em Aubergine Ink em volta da pílula.
+- **Style:** pílula na cor do papel (branca no claro), 56px de altura, com a sombra Bar. O campo ocupa o espaço e o botão fica à direita.
+- **Focus:** contorno de 2px na cor da tinta em volta da pílula.
 - **Placeholder:** "Qual é a sua dúvida?" em todas as telas.
 
 ### Proof (trecho citado)
 - **Composição:** o número da página (Page Number, com o rótulo "pág." em cima) à esquerda e um cartão de papel à direita.
-- **Cartão:** Paper White, 16px de raio, sombra Card, trecho em Excerpt com grifo Highlighter e a legenda do manual em Label.
+- **Cartão:** cor do papel (Paper White no claro, Night Surface no escuro), 16px de raio, sombra Card, trecho em Excerpt com grifo Highlighter e a legenda do manual em Label.
 - **Na home:** o trecho inteiro é grifado. **No chat:** só os termos da pergunta.
 
 ### Honesty Line
 Ícone de check + "Não está no manual? A Manu diz que não sabe." em Quiet Ink, 13px. Aparece perto da prova, na home e no chat vazio.
 
 ### Chat Turn
-- **Pergunta:** bolha em Aubergine Ink, alinhada à direita.
+- **Pergunta:** bolha na cor da tinta com texto na cor do papel, alinhada à direita.
 - **Resposta:** mini-Manu (ícone de 32px), o rótulo "A Manu responde", o texto e as provas.
 - **Recusa:** cartão de papel com "Isso não está no manual." em Bricolage bold.
-- **Erro:** título em Alert Brick e botão "Tentar de novo".
+- **Erro:** título na cor de alerta (Alert Brick no claro, Alert Coral no escuro) e botão "Tentar de novo".
 
 ### Manu (mascote)
 - **Forma:** manual com abas visto de frente, na proporção de cerca de 0,8 de largura para 1 de altura. Capa creme sem título; só um ícone de geladeira no rodapé e o post-it "pág. 5". Lombada areia, quatro abas (coral, mostarda, rosa, menta), braços finos em Aubergine Ink com luvas brancas, olhos grandes com brilho, bochechas rosadas.
 - **Quem decide é o aparelho:** com cursor (`hover: hover` e `pointer: fine`), 3D; sem cursor, imagens. A largura só decide o layout. Tudo passa pelo componente `Manu`, e o enquadramento das duas versões vem de uma conta só (`lib/manu-framing.ts`).
 - **3D (aparelhos com cursor):** feito em Three.js. Segue o cursor, pisca, respira, pula a cada exemplo e levanta os braços quando a pessoa digita. Pausa fora da tela. Até o 3D carregar, ou se não houver WebGL, aparecem as imagens no mesmo lugar, então a troca não se nota. Tem dois enquadramentos: *hero* (grande e cortado embaixo, no palco do desktop) e *compact* (inteiro, em palcos pequenos).
 - **Imagens (aparelhos de toque):** 7 camadas WebP renderizadas do 3D em pose neutra (`public/manu`, cerca de 40 KB no total): braços, corpo, brancos dos olhos, pupilas, sobrancelhas e boca, animadas com CSS. Sem WebGL e sem baixar o three.js. Olhar próprio, reage ao toque, ao deslize e ao foco no campo. **Se o modelo 3D mudar, as camadas precisam ser exportadas de novo.**
+- **Temas:** a Manu é igual no claro e no escuro. No escuro, a área que a contém ganha o halo de luz (utilitário `halo`, token `--halo`); o halo fica nessa área, e não no mascote, para ser igual no 3D e nas imagens.
 - **Movimento:** desacelerações suaves (cubic-bezier(0.16, 1, 0.3, 1)), sem efeito de mola. Com "reduzir movimento" ativo, fica parado.
 
 ## Do's and Don'ts
@@ -263,12 +327,15 @@ Tudo é arredondado e macio, como o mascote. Não há cantos vivos.
 - **Do** manter o mascote em tons de papel e a mesma ordem de abas em todas as versões.
 - **Do** fazer cada tela da home caber sem rolagem.
 - **Do** usar pílula para tudo o que se clica.
+- **Do** usar os tokens de cor em toda tela nova e conferir o resultado nos dois temas.
 
 ### Don't:
 - **Don't** colocar título ou texto na capa do mascote.
 - **Don't** usar roxo ou lilás no corpo do mascote.
 - **Don't** usar o amarelo de grifo fora de trechos reais do manual.
 - **Don't** usar opacidade para clarear texto.
+- **Don't** escrever cor direto num componente nem escolher cor por tema fora dos tokens.
+- **Don't** mudar as cores da Manu no tema escuro, nem usar preto puro ou cinza neutro como fundo.
 - **Don't** usar animações de mola ou elásticas.
 - **Don't** mostrar logotipos de fabricantes; marcas aparecem só como texto.
 - **Don't** carregar o 3D em aparelhos de toque, nem escolher o mascote pela largura da tela.

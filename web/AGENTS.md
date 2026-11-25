@@ -14,11 +14,11 @@ Interface da Manu: uma só tela, o chat, que mostra o mascote e devolve a respos
 
 ## Verificação
 
-Sem `lint`, os gates automáticos são `npm run typecheck` e `npm test` (Vitest, em `lib/` e `components/`): rode os dois antes de concluir. Em mudança visual, suba o dev server (`../.claude/launch.json`) e confira o chat (`/`), com e sem cursor, porque cada caso mostra um mascote diferente.
+Sem `lint`, os gates automáticos são `npm run typecheck` e `npm test` (Vitest, em `lib/` e `components/`): rode os dois antes de concluir. Em mudança visual, suba o dev server (`../.claude/launch.json`) e confira o chat (`/`) nos dois temas, claro e escuro, trocando pelo seletor do cabeçalho, e em cada tema com e sem cursor, porque cada caso mostra um mascote diferente.
 
 ## Design
 
-Leia `../DESIGN.md` antes de mexer em cores, tipografia, layout ou espaçamento. Cores e fontes saem dos tokens em `app/globals.css` e `lib/fonts.ts`. O site tem só tema claro.
+Leia `../DESIGN.md` antes de mexer em cores, tipografia, layout ou espaçamento. Cores e fontes saem dos tokens em `app/globals.css` e `lib/fonts.ts`. O site tem dois temas, claro e escuro, e um seletor no cabeçalho com "Claro", "Escuro" e "Sistema" (`components/theme-toggle.tsx`); sem escolha gravada, vale "Sistema", que segue o aparelho. Cada token de cor tem um valor por tema, em `:root` e em `[data-theme="dark"]`: use sempre o token, nunca uma cor escrita direto nem uma escolha de cor por tema, e dê os dois valores a todo token novo. As cores do mascote são a exceção e não mudam com o tema.
 
 ## Código
 
