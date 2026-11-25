@@ -182,7 +182,7 @@ describe("Detecção do modelo no chat (spec 0001)", () => {
 
     expect(await screen.findByRole("button", { name: "Tirar aparelho" })).toBeInTheDocument();
     expect(asked).toHaveLength(0);
-    expect(screen.queryByText("DB44", { selector: "p.bg-ink" })).not.toBeInTheDocument();
+    expect(screen.queryByText("DB44", { selector: "p.bg-fill" })).not.toBeInTheDocument();
   });
 
   it("dois aparelhos abrem a escolha, e escolher envia a pergunta com ele (AC-16)", async () => {

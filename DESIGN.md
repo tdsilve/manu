@@ -184,7 +184,9 @@ O site tem dois temas, claro e escuro. Cada papel de cor é um token em `web/app
 | Palco, embaixo | `--stage-bottom` | Stage Bottom `#c9bcf2` | Stage Night Bottom `#191333` |
 | Halo atrás da Manu | `--halo` | transparente | Spotlight `#6a58b8` |
 | Tinta (texto principal) | `--ink` | Aubergine Ink `#1d1733` | Moonlit Ink `#f1edfb` |
-| Tinta no hover do botão primário | `--ink-hover` | `#2c2447` | `#dcd5f0` |
+| Preenchimento (bolha da pergunta, botão primário) | `--fill` | Aubergine Ink `#1d1733` | Deep Violet `#4a3b94` |
+| Preenchimento no hover | `--fill-hover` | `#2c2447` | `#50409e` |
+| Texto sobre o preenchimento | `--on-fill` | Paper White `#ffffff` | Moonlit Ink `#f1edfb` |
 | Texto secundário | `--muted` | Quiet Ink `#56516a` | Quiet Ink Night `#b9b2d1` |
 | Destaque | `--accent` | Manual Violet `#6b57c7` | Manual Violet Night `#a99af2` |
 | Linhas | `--line`, `--line-strong` | Aubergine Ink a 12% e 28% | Moonlit Ink a 14% e 34% |
@@ -201,7 +203,7 @@ Regras do tema escuro:
 - **Superfície.** Cartões de prova, barra de pergunta e botões suaves usam Night Surface: escura, um pouco mais clara que o fundo, com texto claro. Nenhuma área fica branca ou lavanda clara, fora o mascote.
 - **Texto.** Tinta e texto secundário mantêm pelo menos 7:1 sobre o fundo e sobre a superfície. O texto secundário continua em cor sólida.
 - **Grifo.** Continua amarelo, em tom ajustado. O texto grifado usa Aubergine Ink nos dois temas, com pelo menos 7:1 sobre o grifo.
-- **Tinta como fundo.** A bolha da pergunta e o botão primário têm fundo na cor da tinta e texto na cor da superfície. No escuro isso dá fundo claro com texto escuro, e o contraste se mantém.
+- **Preenchimento.** A bolha da pergunta e o botão primário usam o preenchimento (`--fill`) com o texto próprio dele (`--on-fill`). No claro é a tinta berinjela com texto branco; no escuro é Deep Violet, um violeta profundo, com texto claro a pelo menos 7:1. No escuro a tinta é clara e não serve de fundo.
 - **Palco.** O gradiente do palco é violeta escuro, mais escuro embaixo, como no claro.
 - **Halo.** No escuro, a Manu fica sob um halo de luz violeta (Spotlight), como um foco de palco, para os braços cor de berinjela não sumirem no fundo. No claro o halo é transparente.
 - **A Manu não muda.** As cores do mascote são as mesmas nos dois temas, no 3D e nas imagens.
@@ -280,15 +282,15 @@ Tudo é arredondado e macio, como o mascote. Não há cantos vivos.
 
 ### Buttons
 - **Shape:** pílula (9999px).
-- **Primary:** fundo na cor da tinta com texto na cor do papel (Aubergine Ink com texto branco no claro), 40px de altura (44px quando é só ícone). Usado em "Perguntar" e no botão de enviar.
-- **Hover / Focus:** o primário escurece levemente; o foco é um contorno de 2px na cor da tinta, afastado 3px.
-- **Outline:** contorno fino, que fica sólido (cor da tinta) no hover. Usado nas setas de exemplo, em "Nova conversa" e no seletor de tema.
+- **Primary:** fundo no preenchimento com o texto dele (Aubergine Ink com texto branco no claro, Deep Violet com texto claro no escuro), 40px de altura (44px quando é só ícone). Usado em "Perguntar" e no botão de enviar.
+- **Hover / Focus:** o primário muda levemente de tom; o foco é um contorno de 2px na cor da tinta, afastado 3px.
+- **Outline:** contorno fino, que fica sólido (preenchimento) no hover. Usado nas setas de exemplo, em "Nova conversa" e no seletor de tema.
 - **Soft:** papel semitransparente com linha finíssima. Usado nas perguntas de exemplo do chat.
 
 ### Theme Selector
 - **Onde:** no cabeçalho, à direita, sempre visível: na tela inicial, na conversa e no erro.
 - **Botão:** Outline, só com ícone, que mostra a preferência ativa: sol em "Claro", lua em "Escuro", monitor em "Sistema". O nome acessível diz a opção ativa ("Tema: Escuro").
-- **Menu:** abre com "Claro", "Escuro" e "Sistema", com a opção ativa marcada. É operável por teclado e fecha com Esc e ao escolher. Vem do shadcn (`components/ui/dropdown-menu.tsx`).
+- **Menu:** abre com "Claro", "Escuro" e "Sistema", com a opção ativa marcada. É operável por teclado e fecha com Esc e ao escolher. A opção em foco pelo teclado leva o contorno de 2px na cor da tinta, por dentro do item. Vem do shadcn (`components/ui/dropdown-menu.tsx`).
 - **Comportamento:** quem nunca escolheu começa em "Sistema", que segue o aparelho e acompanha quando ele muda de modo. A escolha fica gravada no navegador daquele aparelho. A página já abre no tema certo, sem mostrar o claro antes.
 - **Troca:** imediata, sem transição de cor. A conversa na tela continua como estava, e a cor da barra do navegador no celular acompanha o fundo do tema.
 

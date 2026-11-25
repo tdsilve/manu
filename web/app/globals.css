@@ -19,8 +19,11 @@
   --halo: transparent;
 
   --ink: #1d1733;
-  /* A tinta como fundo (botão primário) quando o cursor passa por cima. */
-  --ink-hover: #2c2447;
+  /* Preenchimento: o fundo da bolha da pergunta e do botão primário, com o texto que vai sobre ele.
+     No claro é a própria tinta; no escuro é um violeta profundo, nunca uma área clara. */
+  --fill: #1d1733;
+  --fill-hover: #2c2447;
+  --on-fill: #ffffff;
   /* Rótulos e texto secundário: cor sólida (≈ 7:1 sobre o fundo), nunca opacidade. */
   --muted: #56516a;
   --accent: #6b57c7;
@@ -44,7 +47,8 @@
 
 /* Tema escuro: fundo violeta bem escuro, da família da tinta berinjela, e superfícies
    um pouco mais claras que ele. Tinta e texto secundário ficam acima de 7:1 sobre o fundo
-   e sobre a superfície; o texto grifado, acima de 7:1 sobre o grifo. */
+   e sobre a superfície; o texto grifado, acima de 7:1 sobre o grifo; o texto sobre o preenchimento,
+   acima de 7:1 sobre ele. */
 [data-theme="dark"] {
   --bg: #171229;
   --bg-deep: #100c1f;
@@ -54,13 +58,14 @@
   --halo: #6a58b8;
 
   --ink: #f1edfb;
-  --ink-hover: #dcd5f0;
+  --fill: #4a3b94;
+  --fill-hover: #50409e;
+  --on-fill: #f1edfb;
   --muted: #b9b2d1;
   --accent: #a99af2;
   --line: rgb(241 237 251 / 0.14);
   --line-strong: rgb(241 237 251 / 0.34);
 
-  /* O papel também é a cor do texto sobre a tinta (bolha da pergunta, botão primário). */
   --paper: #261e42;
   --mark: #e6cd6b;
   --mark-ink: #1d1733;
@@ -78,7 +83,9 @@
   --color-bg: var(--bg);
   --color-bg-deep: var(--bg-deep);
   --color-ink: var(--ink);
-  --color-ink-hover: var(--ink-hover);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-on-fill: var(--on-fill);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);

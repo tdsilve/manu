@@ -37,7 +37,8 @@ function DropdownMenuRadioGroup(props: ComponentProps<typeof DropdownMenuPrimiti
   return <DropdownMenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-// A opção ativa leva o visto à direita.
+// A opção ativa leva o visto à direita. A opção em foco pelo teclado leva o anel de foco do produto,
+// por dentro do item; o fundo sozinho não se distingue do menu.
 function DropdownMenuRadioItem({
   className,
   children,
@@ -47,7 +48,7 @@ function DropdownMenuRadioItem({
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        "relative flex cursor-pointer items-center gap-2.5 rounded-xl py-2 pr-9 pl-3 text-sm outline-hidden select-none focus:bg-bg-deep data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative flex cursor-pointer items-center gap-2.5 rounded-xl py-2 pr-9 pl-3 text-sm select-none focus:bg-bg-deep focus-visible:-outline-offset-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}
