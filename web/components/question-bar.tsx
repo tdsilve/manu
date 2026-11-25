@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export const QUESTION_PLACEHOLDER = "Qual é a sua dúvida?";
 
-// Barra de pergunta em pílula branca. O campo e o botão vão como filhos.
+// Barra de pergunta em pílula de papel. O campo e o botão vão como filhos.
 export function QuestionBar({ className, ...props }: ComponentProps<"form">) {
   return (
     <form

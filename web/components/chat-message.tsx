@@ -41,7 +41,7 @@ function highlight(text: string, terms: string[]): ReactNode {
 export function ChatMessage({ turn, onRetry, onChoose, busy }: ChatMessageProps) {
   return (
     <article data-slot="chat-message" className="mb-12 flex animate-settle flex-col gap-5">
-      <p className="max-w-[85%] self-end rounded-[22px_22px_6px_22px] bg-ink px-[18px] py-3 whitespace-pre-wrap text-white">
+      <p className="max-w-[85%] self-end rounded-[22px_22px_6px_22px] bg-ink px-[18px] py-3 whitespace-pre-wrap text-paper">
         {turn.question}
       </p>
       <div className="grid grid-cols-[32px_1fr] gap-3 md:gap-4">

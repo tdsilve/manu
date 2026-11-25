@@ -7,9 +7,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-ink text-white hover:not-disabled:bg-[#2c2447]",
+        default: "bg-ink text-paper hover:not-disabled:bg-ink-hover",
         outline:
-          "bg-transparent shadow-[inset_0_0_0_1px_var(--line-strong)] hover:not-disabled:bg-ink hover:not-disabled:text-white hover:not-disabled:shadow-none",
+          "bg-transparent shadow-[inset_0_0_0_1px_var(--line-strong)] hover:not-disabled:bg-ink hover:not-disabled:text-paper hover:not-disabled:shadow-none",
         soft: "bg-paper/70 shadow-[inset_0_0_0_1px_var(--line)] hover:not-disabled:bg-paper",
       },
       size: {

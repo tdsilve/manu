@@ -16,6 +16,8 @@
   --stage-bottom: #c9bcf2;
 
   --ink: #1d1733;
+  /* A tinta como fundo (botão primário) quando o cursor passa por cima. */
+  --ink-hover: #2c2447;
   /* Rótulos e texto secundário: cor sólida (≈ 7:1 sobre o fundo), nunca opacidade. */
   --muted: #56516a;
   --accent: #6b57c7;
@@ -48,11 +50,13 @@
   --stage-bottom: #191333;
 
   --ink: #f1edfb;
+  --ink-hover: #dcd5f0;
   --muted: #b9b2d1;
   --accent: #a99af2;
   --line: rgb(241 237 251 / 0.14);
   --line-strong: rgb(241 237 251 / 0.34);
 
+  /* O papel também é a cor do texto sobre a tinta (bolha da pergunta, botão primário). */
   --paper: #261e42;
   --mark: #e6cd6b;
   --mark-ink: #1d1733;
@@ -70,6 +74,7 @@
   --color-bg: var(--bg);
   --color-bg-deep: var(--bg-deep);
   --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-line: var(--line);
