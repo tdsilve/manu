@@ -3,7 +3,9 @@
 /* ==========================================================================
    Paleta: fundo lavanda quase branco, palco lilás para a Manu, tinta berinjela.
    Papel branco é o material das provas (trechos do manual); amarelo é o grifo.
-   Só tema claro: a Manu é de papel e o site tem uma cena só.
+   Dois temas, claro e escuro, com os mesmos tokens e papéis. O tema aplicado
+   vem de `data-theme` no elemento raiz (`lib/theme.ts`); sem ele, vale o claro.
+   A Manu é de papel nos dois: só o palco atrás dela muda.
    ========================================================================== */
 
 :root {
@@ -22,6 +24,8 @@
 
   --paper: #ffffff;
   --mark: #f8e38a;
+  /* Texto sobre o grifo: escuro nos dois temas, porque o grifo é sempre amarelo. */
+  --mark-ink: #1d1733;
   --gold: #f3b93a;
   --alert: #9b2c1f;
 
@@ -31,6 +35,35 @@
   --gutter: clamp(20px, 3.6vw, 48px);
 
   color-scheme: light;
+}
+
+/* Tema escuro: fundo violeta bem escuro, da família da tinta berinjela, e superfícies
+   um pouco mais claras que ele. Tinta e texto secundário ficam acima de 7:1 sobre o fundo
+   e sobre a superfície; o texto grifado, acima de 7:1 sobre o grifo. */
+[data-theme="dark"] {
+  --bg: #171229;
+  --bg-deep: #100c1f;
+  --stage-top: #2c2352;
+  --stage-mid: #231b45;
+  --stage-bottom: #191333;
+
+  --ink: #f1edfb;
+  --muted: #b9b2d1;
+  --accent: #a99af2;
+  --line: rgb(241 237 251 / 0.14);
+  --line-strong: rgb(241 237 251 / 0.34);
+
+  --paper: #261e42;
+  --mark: #e6cd6b;
+  --mark-ink: #1d1733;
+  --gold: #f3b93a;
+  --alert: #ff9e8f;
+
+  /* No escuro a sombra não aparece sozinha: um fio de luz na borda separa o papel do fundo. */
+  --shadow-card: 0 0 0 1px rgb(241 237 251 / 0.08), 0 14px 30px -16px rgb(0 0 0 / 0.7);
+  --shadow-bar: 0 0 0 1px rgb(241 237 251 / 0.12), 0 18px 40px -14px rgb(0 0 0 / 0.75);
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -43,6 +76,7 @@
   --color-line-strong: var(--line-strong);
   --color-paper: var(--paper);
   --color-mark: var(--mark);
+  --color-mark-ink: var(--mark-ink);
   --color-gold: var(--gold);
   --color-alert: var(--alert);
 
@@ -106,7 +140,7 @@
 
   ::selection {
     background: var(--mark);
-    color: var(--ink);
+    color: var(--mark-ink);
   }
 
   :focus-visible {
@@ -116,7 +150,7 @@
 
   mark {
     background: var(--mark);
-    color: inherit;
+    color: var(--mark-ink);
     padding: 0 0.1em;
     border-radius: 2px;
     box-decoration-break: clone;

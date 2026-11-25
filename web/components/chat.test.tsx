@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Chat } from "@/components/chat";
@@ -21,6 +21,17 @@ let asked: Record<string, unknown>[];
 let detect: (text: string) => object | Promise<object>;
 let answer: (body: Record<string, unknown>) => object | Promise<object>;
 
+// O modo do aparelho (claro ou escuro), como o navegador o informa pela preferência de cor.
+let deviceDark: boolean;
+let deviceListeners: Set<() => void>;
+
+function setDevice(mode: "claro" | "escuro") {
+  deviceDark = mode === "escuro";
+  act(() => deviceListeners.forEach((notify) => notify()));
+}
+
+const appliedTheme = () => document.documentElement.dataset.theme;
+
 beforeEach(() => {
   asked = [];
   detect = () => ({ matches: [], unrecognized: [], only_codes: false });
@@ -34,12 +45,23 @@ beforeEach(() => {
       return Response.json(await answer(body));
     }),
   );
+  deviceDark = false;
+  deviceListeners = new Set();
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    media: query,
+    get matches() {
+      return query.includes("prefers-color-scheme: dark") && deviceDark;
+    },
+    addEventListener: (_: string, notify: () => void) => deviceListeners.add(notify),
+    removeEventListener: (_: string, notify: () => void) => deviceListeners.delete(notify),
+  }));
   window.scrollTo = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
 });
 
 afterEach(() => {
   cleanup();
+  document.documentElement.removeAttribute("data-theme");
   vi.unstubAllGlobals();
 });
 
@@ -218,5 +240,33 @@ describe("Detecção do modelo no chat (spec 0001)", () => {
     await ask(user, "pergunta fora do manual");
 
     expect(await screen.findByText(/Dica: descreva o que acontece com as palavras do manual/)).toBeInTheDocument();
+  });
+});
+
+describe("Tema segue o aparelho", () => {
+  it("com o aparelho no modo escuro, a tela abre no tema escuro", () => {
+    deviceDark = true;
+
+    render(<Chat initialQuestion="" />);
+
+    expect(appliedTheme()).toBe("dark");
+  });
+
+  it("com o aparelho no modo claro, a tela abre no tema claro", () => {
+    deviceDark = false;
+
+    render(<Chat initialQuestion="" />);
+
+    expect(appliedTheme()).toBe("light");
+  });
+
+  it("com o manu aberto, trocar o modo do aparelho troca o tema na hora, nos dois sentidos", () => {
+    render(<Chat initialQuestion="" />);
+
+    setDevice("escuro");
+    expect(appliedTheme()).toBe("dark");
+
+    setDevice("claro");
+    expect(appliedTheme()).toBe("light");
   });
 });

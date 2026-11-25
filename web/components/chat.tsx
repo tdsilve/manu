@@ -14,6 +14,7 @@ import { AskError, ask } from "@/lib/ask";
 import { applyFound, decide, productLabel, type Notice } from "@/lib/detection-flow";
 import { EXAMPLES } from "@/lib/examples";
 import { detectProducts, type SelectedProduct } from "@/lib/products";
+import { useTheme } from "@/lib/use-theme";
 import { cn } from "@/lib/utils";
 
 const GONE_NOTICE: Notice = {
@@ -27,6 +28,7 @@ const chosenText = (p: SelectedProduct) => `Aparelho escolhido: ${p.code}, ${p.p
 
 export function Chat({ initialQuestion }: { initialQuestion: string }) {
   const router = useRouter();
+  useTheme();
   const [draft, setDraft] = useState("");
   const [focused, setFocused] = useState(false);
   const finePointer = useFinePointer();
