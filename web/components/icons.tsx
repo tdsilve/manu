@@ -66,4 +66,29 @@ export const Icons = {
       <path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77M2.75 2.5v2.75H5.5" {...stroke} />
     </svg>
   ),
+  check: (props: IconProps) => (
+    <svg {...base(14)} {...props}>
+      <path d="M3 8.5l3.25 3.25L13 4.5" {...stroke} />
+    </svg>
+  ),
+  sun: (props: IconProps) => (
+    <svg {...base(16)} {...props}>
+      <circle cx="8" cy="8" r="3" {...stroke} />
+      <path
+        d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06"
+        {...stroke}
+      />
+    </svg>
+  ),
+  moon: (props: IconProps) => (
+    <svg {...base(16)} {...props}>
+      <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1z" {...stroke} />
+    </svg>
+  ),
+  monitor: (props: IconProps) => (
+    <svg {...base(16)} {...props}>
+      <rect x="2" y="2.75" width="12" height="8.5" rx="1.5" {...stroke} />
+      <path d="M5.5 13.75h5M8 11.25v2.5" {...stroke} />
+    </svg>
+  ),
 };

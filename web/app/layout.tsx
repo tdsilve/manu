@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { display, sans } from "@/lib/fonts";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -14,17 +14,10 @@ export const metadata: Metadata = {
   },
 };
 
-// A barra do navegador fica na cor do fundo do tema aplicado (`--bg` em globals.css).
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f6fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#171229" },
-  ],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // O script do <head> troca `data-theme` antes da primeira pintura; o servidor não sabe o tema.
+    // O script do <head> troca `data-theme` e informa a cor da barra do navegador antes da primeira pintura;
+    // o servidor não sabe o tema.
     <html lang="pt-BR" data-theme="light" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

@@ -32,6 +32,18 @@ function setDevice(mode: "claro" | "escuro") {
 
 const appliedTheme = () => document.documentElement.dataset.theme;
 
+// O armazenamento local do navegador, onde a preferência de tema fica gravada.
+let stored: Map<string, string>;
+const THEME_KEY = "manu-theme";
+
+const themeButton = () => screen.getByRole("button", { name: /^Tema/ });
+const themeOption = (name: string) => screen.getByRole("menuitemradio", { name });
+
+async function chooseTheme(user: ReturnType<typeof userEvent.setup>, name: string) {
+  await user.click(themeButton());
+  await user.click(themeOption(name));
+}
+
 beforeEach(() => {
   asked = [];
   detect = () => ({ matches: [], unrecognized: [], only_codes: false });
@@ -55,6 +67,12 @@ beforeEach(() => {
     addEventListener: (_: string, notify: () => void) => deviceListeners.add(notify),
     removeEventListener: (_: string, notify: () => void) => deviceListeners.delete(notify),
   }));
+  stored = new Map();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => stored.get(key) ?? null,
+    setItem: (key: string, value: string) => void stored.set(key, value),
+    removeItem: (key: string) => void stored.delete(key),
+  });
   window.scrollTo = vi.fn();
   Element.prototype.scrollIntoView = vi.fn();
 });
@@ -268,5 +286,160 @@ describe("Tema segue o aparelho", () => {
 
     setDevice("claro");
     expect(appliedTheme()).toBe("light");
+  });
+});
+
+describe("Seletor de tema", () => {
+  it("o cabeçalho tem o botão de tema, e o menu mostra as três opções com 'Sistema' marcada para quem nunca escolheu", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+
+    await user.click(themeButton());
+
+    expect(themeOption("Claro")).toHaveAttribute("aria-checked", "false");
+    expect(themeOption("Escuro")).toHaveAttribute("aria-checked", "false");
+    expect(themeOption("Sistema")).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("escolher 'Escuro' com o aparelho no claro aplica o tema escuro, marca a opção e grava a preferência", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+
+    await chooseTheme(user, "Escuro");
+
+    expect(appliedTheme()).toBe("dark");
+    expect(stored.get(THEME_KEY)).toBe("dark");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument(); // escolher fecha o menu
+    await user.click(themeButton());
+    expect(themeOption("Escuro")).toHaveAttribute("aria-checked", "true");
+    expect(themeOption("Sistema")).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("com 'Escuro' gravado, a tela abre no escuro mesmo com o aparelho no claro", async () => {
+    stored.set(THEME_KEY, "dark");
+    const user = userEvent.setup();
+
+    render(<Chat initialQuestion="" />);
+
+    expect(appliedTheme()).toBe("dark");
+    await user.click(themeButton());
+    expect(themeOption("Escuro")).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("um valor gravado que não é um dos três vale como 'Sistema'", async () => {
+    stored.set(THEME_KEY, "sepia");
+    deviceDark = true;
+    const user = userEvent.setup();
+
+    render(<Chat initialQuestion="" />);
+
+    expect(appliedTheme()).toBe("dark");
+    await user.click(themeButton());
+    expect(themeOption("Sistema")).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("escolher 'Claro' com o aparelho no escuro aplica o tema claro e grava a preferência", async () => {
+    deviceDark = true;
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+
+    await chooseTheme(user, "Claro");
+
+    expect(appliedTheme()).toBe("light");
+    expect(stored.get(THEME_KEY)).toBe("light");
+  });
+
+  it("com tema fixo, a mudança de modo do aparelho não troca o tema", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+    await chooseTheme(user, "Claro");
+
+    setDevice("escuro");
+
+    expect(appliedTheme()).toBe("light");
+  });
+
+  it("voltar para 'Sistema' volta a seguir o aparelho", async () => {
+    stored.set(THEME_KEY, "light");
+    deviceDark = true;
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+    expect(appliedTheme()).toBe("light");
+
+    await chooseTheme(user, "Sistema");
+
+    expect(appliedTheme()).toBe("dark");
+    expect(stored.get(THEME_KEY)).toBe("system");
+    setDevice("claro");
+    expect(appliedTheme()).toBe("light");
+  });
+
+  it("trocar de tema no meio da conversa mantém as perguntas e respostas, e a conversa segue", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+    await ask(user, "quanto dura a garantia?");
+    await screen.findByText("Resposta do manual.");
+
+    await chooseTheme(user, "Escuro");
+
+    expect(appliedTheme()).toBe("dark");
+    expect(screen.getByText("quanto dura a garantia?")).toBeInTheDocument();
+    expect(screen.getByText("Resposta do manual.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Nova conversa/ })).toBeInTheDocument(); // os dois no cabeçalho
+    await ask(user, "e a instalação?");
+    await waitFor(() => expect(asked).toHaveLength(2));
+  });
+
+  it("o botão diz qual é a preferência ativa a quem usa leitor de tela", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+    expect(themeButton()).toHaveAccessibleName("Tema: Sistema");
+
+    await chooseTheme(user, "Escuro");
+
+    expect(themeButton()).toHaveAccessibleName("Tema: Escuro");
+  });
+
+  it("só com o teclado dá para abrir o menu, percorrer as opções, escolher e fechar com Esc", async () => {
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+
+    themeButton().focus();
+    await user.keyboard("{Enter}");
+    expect(themeOption("Claro")).toHaveFocus(); // o foco entra na primeira opção
+    await user.keyboard("{ArrowDown}");
+    expect(themeOption("Escuro")).toHaveFocus();
+    await user.keyboard("{ArrowDown}");
+    expect(themeOption("Sistema")).toHaveFocus();
+    await user.keyboard("{ArrowUp}");
+    await user.keyboard("{Enter}");
+
+    expect(appliedTheme()).toBe("dark");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(themeButton()).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(appliedTheme()).toBe("dark");
+  });
+
+  it("com o armazenamento local bloqueado, a tela abre seguindo o aparelho e a troca funciona sem erro", async () => {
+    const blocked = () => {
+      throw new DOMException("bloqueado", "SecurityError");
+    };
+    vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked, removeItem: blocked });
+    deviceDark = true;
+    const user = userEvent.setup();
+    render(<Chat initialQuestion="" />);
+    expect(appliedTheme()).toBe("dark");
+
+    await chooseTheme(user, "Claro");
+
+    expect(appliedTheme()).toBe("light");
+    await user.click(themeButton());
+    expect(themeOption("Claro")).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

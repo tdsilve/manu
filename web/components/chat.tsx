@@ -7,6 +7,7 @@ import { ChatMessage, Turn } from "@/components/chat-message";
 import { Honesty } from "@/components/honesty";
 import { Icons } from "@/components/icons";
 import { Manu } from "@/components/manu";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { QUESTION_PLACEHOLDER, QuestionBar, questionFieldClass } from "@/components/question-bar";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/components/wordmark";
@@ -14,7 +15,6 @@ import { AskError, ask } from "@/lib/ask";
 import { applyFound, decide, productLabel, type Notice } from "@/lib/detection-flow";
 import { EXAMPLES } from "@/lib/examples";
 import { detectProducts, type SelectedProduct } from "@/lib/products";
-import { useTheme } from "@/lib/use-theme";
 import { cn } from "@/lib/utils";
 
 const GONE_NOTICE: Notice = {
@@ -28,7 +28,6 @@ const chosenText = (p: SelectedProduct) => `Aparelho escolhido: ${p.code}, ${p.p
 
 export function Chat({ initialQuestion }: { initialQuestion: string }) {
   const router = useRouter();
-  useTheme();
   const [draft, setDraft] = useState("");
   const [focused, setFocused] = useState(false);
   const finePointer = useFinePointer();
@@ -214,11 +213,14 @@ export function Chat({ initialQuestion }: { initialQuestion: string }) {
             newChat(true);
           }}
         />
-        {(started || selected) && (
-          <Button variant="outline" size="sm" className="ml-auto" onClick={() => newChat(false)}>
-            <Icons.plus /> Nova conversa
-          </Button>
-        )}
+        <div className="ml-auto flex items-center gap-2">
+          {(started || selected) && (
+            <Button variant="outline" size="sm" onClick={() => newChat(false)}>
+              <Icons.plus /> Nova conversa
+            </Button>
+          )}
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-[760px] flex-1 px-(--gutter) pb-[250px]">
