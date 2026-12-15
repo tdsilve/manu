@@ -1,8 +1,10 @@
 # Manu
 
-A Manu é um projeto de portfólio que está recomeçando do zero. Por enquanto o repositório guarda só o design e o mascote. Ainda não há aplicação para instalar ou rodar.
+A Manu é uma assistente pessoal para eletrônicos e eletrodomésticos. O MVP começa com geladeiras. Cada aparelho salvo terá sua própria conversa.
 
-## Design
+A [estratégia do produto e o índice da descoberta](PRODUCT.md) registram as decisões da Etapa 01. O repositório contém a documentação, as referências visuais e o mascote. Ainda não há aplicação para instalar ou rodar.
+
+## Referências visuais da versão anterior
 
 - [DESIGN.md](DESIGN.md): sistema visual (cores, tipografia, componentes, logo), com os dados complementares em [design.json](.impeccable/design.json)
 - [Descrição das telas antigas](.impeccable/surfaces/web-app-page-tsx.md). Ela cita caminhos do front antigo (`web/...`), que não estão mais no projeto.
