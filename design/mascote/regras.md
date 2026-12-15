@@ -1,12 +1,6 @@
----
-paths:
-  - web/components/manu*.tsx
-  - web/components/chat.tsx
-  - web/lib/manu-framing.ts
-  - web/lib/use-pointer.ts
----
-
 # Mascote: 3D ou imagens
+
+> Os arquivos citados aqui estão em `design/mascote/codigo/`. Eles vieram do front antigo e ainda importam caminhos dele (`@/lib/...`, `@/public/manu/...`), então não rodam sozinhos.
 
 A escolha depende do **tipo de ponteiro**, não da largura da tela:
 
