@@ -219,7 +219,7 @@ Tudo é arredondado e macio, como o mascote. Não há cantos vivos.
 
 ### Logo e símbolo
 - **Logo:** a palavra "manu." em Bricolage Grotesque 800, sempre minúscula, com espaçamento −6% a −7% e o ponto em Post-it Gold. Sobre fundo dourado, o ponto vira Aubergine Ink. Área de respiro igual à altura do "n"; largura mínima de 64px. Sem contorno, sombra, degradê ou letras roxas.
-- **Símbolo (A · Rosto):** a Manu em miniatura (capa creme, lombada areia, três abas, olhos, bochechas e sorriso), em `web/app/icon.svg`. Usado onde o logo não cabe: favicon, ícone de app (sobre o lilás #DDD4F7, `web/app/apple-icon.tsx`), avatar ao lado das respostas no chat (`Icons.logo`).
+- **Símbolo (A · Rosto):** a Manu em miniatura (capa creme, lombada areia, três abas, olhos, bochechas e sorriso), em `design/mascote/icon.svg`. Usado onde o logo não cabe: favicon, ícone de app (sobre o lilás #DDD4F7, `design/visual/apple-icon.tsx`), avatar ao lado das respostas no chat (`Icons.logo`).
 - **Grafia:** "a Manu" em texto corrido; "manu." só como logo.
 
 ### Buttons
