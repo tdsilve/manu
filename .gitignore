@@ -25,3 +25,11 @@ next-env.d.ts
 
 # Vínculo local com a Vercel (CLI)
 .vercel/
+
+# Playwright
+test-results/
+playwright-report/
+
+# Gerados pelo Next (não são regras do projeto)
+web/AGENTS.md
+web/CLAUDE.md
