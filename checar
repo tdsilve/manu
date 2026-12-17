@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Checagem completa da Manu (CA16 a CA18).
+# Confere as portas e roda, nesta ordem: ESLint, tsc --noEmit e Vitest no
+# web/; ruff check, ruff format --check, mypy --strict e pytest no api/; e o
+# Playwright. Para na primeira etapa que falhar, com código diferente de 0.
+set -uo pipefail
+
+raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+falhar() {
+  echo "" >&2
+  echo "checar: FALHOU: $1" >&2
+  exit "${2:-1}"
+}
+
+# Uma porta está em uso se algo aceita conexão nela, em IPv4 ou IPv6.
+porta_em_uso() {
+  local endereco
+  for endereco in 127.0.0.1 ::1; do
+    if (exec 3<>"/dev/tcp/$endereco/$1") 2>/dev/null; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+# O Playwright sobe a API e a web nestas portas. Se já houver algo nelas, a
+# checagem para antes de tudo, para não testar outro servidor (CA16).
+for porta in 3000 8000; do
+  if porta_em_uso "$porta"; then
+    falhar "a porta $porta já está em uso. Desligue o que está nela e rode ./checar de novo."
+  fi
+done
+
+etapa() {
+  local nome="$1" pasta="$2"
+  shift 2
+  echo ""
+  echo "==> $nome ($pasta/)"
+  (cd "$raiz/$pasta" && "$@")
+  local codigo=$?
+  if [ "$codigo" -ne 0 ]; then
+    falhar "etapa $nome (código $codigo)" "$codigo"
+  fi
+  echo "==> $nome: ok"
+}
+
+etapa "ESLint" web npx eslint .
+etapa "tsc --noEmit" web npx tsc --noEmit
+etapa "Vitest" web npx vitest run
+etapa "ruff check" api uv run ruff check
+etapa "ruff format --check" api uv run ruff format --check
+etapa "mypy --strict" api uv run mypy --strict .
+etapa "pytest" api uv run pytest
+etapa "Playwright" web npx playwright test
+
+echo ""
+echo "checar: todas as etapas passaram."
