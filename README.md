@@ -2,7 +2,60 @@
 
 A Manu é uma assistente pessoal para eletrônicos e eletrodomésticos. O MVP começa com geladeiras. Cada aparelho salvo terá sua própria conversa.
 
-A [estratégia do produto e o índice da descoberta](PRODUCT.md) registram as decisões da Etapa 01. O repositório contém a documentação, as referências visuais e o mascote. Ainda não há aplicação para instalar ou rodar.
+A [estratégia do produto e o índice da descoberta](PRODUCT.md) registram as decisões da Etapa 01. O repositório contém a documentação, as referências visuais, o mascote e o esqueleto da aplicação: a API em `api/` (Python e FastAPI) e a web em `web/` (Next.js). Por enquanto, a aplicação só mostra se a API está no ar.
+
+## Preparar, checar e rodar
+
+Você precisa de:
+
+- [uv](https://docs.astral.sh/uv/), que instala o Python 3.13 de `api/.python-version`;
+- Node.js 22, a versão de `.nvmrc`.
+
+Todos os comandos rodam na raiz do repositório.
+
+### Preparar
+
+Instala as dependências da API e da web e o navegador dos testes de ponta a ponta:
+
+```bash
+(cd api && uv sync --locked) && (cd web && npm ci && npx playwright install chromium)
+```
+
+A web lê o endereço da API em `MANU_API_URL`. Sem ela, usa `http://localhost:8000`. O modelo está em `web/.env.example`.
+
+### Checar
+
+Roda o lint, os tipos e os testes da web e da API, e os testes de ponta a ponta:
+
+```bash
+./checar
+```
+
+A checagem sobe a API na porta 8000 e a web na 3000. Se uma delas estiver ocupada, ela para e diz qual. Desligue o que estiver na porta e rode de novo.
+
+### Rodar
+
+Não há comando único: suba a API e a web, cada uma no seu terminal.
+
+API, na porta 8000:
+
+```bash
+(cd api && uv run uvicorn manu.main:app --port 8000)
+```
+
+Web em modo de produção, na porta 3000:
+
+```bash
+(cd web && npm run build && npm run start)
+```
+
+Web em modo de desenvolvimento, na porta 3000:
+
+```bash
+(cd web && npm run dev)
+```
+
+Abra http://localhost:3000. O modo de desenvolvimento pode criar `web/AGENTS.md` e `web/CLAUDE.md`. Eles ficam fora do git e não são regras do projeto.
 
 ## Referências visuais da versão anterior
 
