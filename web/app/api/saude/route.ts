@@ -26,7 +26,15 @@ function motivoDoErroDeRede(erro: unknown): string {
   if (codigo === "ECONNREFUSED") {
     return "conexão recusada";
   }
-  const detalhe = codigo ?? (erro instanceof Error ? erro.message : String(erro));
+  // Sem código, a mensagem da causa diz o que houve; a do erro é sempre
+  // "fetch failed" no Node 22 (CA6).
+  const detalhe =
+    codigo ??
+    (causa instanceof Error
+      ? causa.message
+      : erro instanceof Error
+        ? erro.message
+        : String(erro));
   return `falha de rede (${String(detalhe)})`;
 }
 
