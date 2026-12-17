@@ -20,6 +20,9 @@ export default defineConfig({
     {
       command: "npm run build && npm run start",
       url: "http://localhost:3000",
+      // A web fala sempre com a API que o Playwright sobe acima (CA14),
+      // mesmo com MANU_API_URL no shell ou em web/.env*.
+      env: { MANU_API_URL: "http://localhost:8000" },
       reuseExistingServer: false,
       timeout: 180_000,
     },
