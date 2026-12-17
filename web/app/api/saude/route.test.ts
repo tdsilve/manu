@@ -131,6 +131,37 @@ describe("GET /api/saude", () => {
       await esperarIndisponivel(resposta, log, "conexão recusada");
     });
 
+    it("responde 503 e registra falha de rede com o código quando o DNS falha", async () => {
+      vi.stubEnv("MANU_API_URL", undefined);
+      const log = espiarLog();
+      const fetchSimulado = simularFetch(async () => {
+        // Formato real do fetch do Node 22 (undici) quando o nome não resolve.
+        const causa = Object.assign(new Error("getaddrinfo ENOTFOUND api.invalida"), {
+          code: "ENOTFOUND",
+        });
+        throw new TypeError("fetch failed", { cause: causa });
+      });
+
+      const resposta = await GET();
+
+      expect(urlChamada(fetchSimulado)).toBe(URL_PADRAO);
+      await esperarIndisponivel(resposta, log, "falha de rede (ENOTFOUND)");
+    });
+
+    it("responde 503 e registra falha de rede com a mensagem da causa sem código", async () => {
+      vi.stubEnv("MANU_API_URL", undefined);
+      const log = espiarLog();
+      const fetchSimulado = simularFetch(async () => {
+        // Formato real do Node 22 com MANU_API_URL=localhost:8000 (sem http://).
+        throw new TypeError("fetch failed", { cause: new Error("unknown scheme") });
+      });
+
+      const resposta = await GET();
+
+      expect(urlChamada(fetchSimulado)).toBe(URL_PADRAO);
+      await esperarIndisponivel(resposta, log, "falha de rede (unknown scheme)");
+    });
+
     it("aborta aos 3 s quando o cabeçalho não chega e registra tempo esgotado", async () => {
       vi.useFakeTimers();
       vi.stubEnv("MANU_API_URL", undefined);
